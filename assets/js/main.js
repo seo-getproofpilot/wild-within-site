@@ -61,6 +61,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ".page-header h1", ".page-header p"
   ];
   document.querySelectorAll(autoRevealSelectors.join(", ")).forEach(el => {
+    // Long articles stay visible: fading in a whole blog post leaves the screen blank until 12% of it is on screen
+    if (el.matches(".prose") && el.offsetHeight > window.innerHeight) return;
     if (!el.classList.contains("reveal") && !el.classList.contains("reveal-left") && !el.classList.contains("reveal-right") && !el.closest(".stagger")) {
       el.classList.add("reveal");
     }
